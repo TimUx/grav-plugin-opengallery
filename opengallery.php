@@ -23,13 +23,17 @@ class OpengalleryPlugin extends Plugin
 
     public function onPluginsInitialized(): void
     {
-        // Admin editor integrations (Editor Pro / NextGen)
+        // API/Admin2 hooks must register outside isAdmin() — JWT API requests are not "admin".
         $this->enable([
+            'onApiFloatingWidgets' => ['onApiFloatingWidgets', 0],
             'onEditorProShortcodeRegister' => ['onEditorProShortcodeRegister', 0],
             'registerNextGenEditorPlugin' => ['registerNextGenEditorPlugin', 0],
         ]);
 
         if ($this->isAdmin()) {
+            $this->enable([
+                'onAssetsInitialized' => ['onAdminAssets', 0],
+            ]);
             return;
         }
 
@@ -38,6 +42,73 @@ class OpengalleryPlugin extends Plugin
             'onTwigTemplatePaths' => ['onTwigTemplatePaths', 0],
             'onPageContentRaw' => ['onPageContentRaw', 1000],
             'onPageContentProcessed' => ['onPageContentProcessed', 1000],
+        ]);
+    }
+
+    /**
+     * Admin2 auto-loading enhancer: patches TinyMCE used by modern-editor.
+     *
+     * @see https://learn.getgrav.org/20/api/endpoints/admin-integration
+     */
+    public function onApiFloatingWidgets(Event $event): void
+    {
+        $widgets = $event['widgets'] ?? [];
+        $widgets[] = [
+            'id' => 'opengallery-tinymce',
+            'plugin' => 'opengallery',
+            'label' => 'OpenGallery TinyMCE',
+            'icon' => 'images',
+            'showFab' => false,
+            'autoLoad' => true,
+            'priority' => 5,
+        ];
+        $event['widgets'] = $widgets;
+    }
+
+    /**
+     * Classic Admin asset injection (tinymce-editor / Admin 1.x).
+     * Also provides defaults for the TinyMCE dialog when assets render.
+     */
+    public function onAdminAssets(): void
+    {
+        if (!$this->isAdmin()) {
+            return;
+        }
+
+        $config = $this->config->get('plugins.opengallery') ?? [];
+        $base = $this->grav['locator']->findResource('plugin://opengallery', false);
+        $baseUrl = rtrim((string)($this->grav['base_url_relative'] ?? $this->grav['base_url'] ?? ''), '/');
+        if ($base) {
+            $baseUrl .= '/' . ltrim(str_replace('\\', '/', (string)$base), '/');
+        }
+
+        $payload = [
+            'baseUrl' => $baseUrl,
+            'defaults' => [
+                'layout' => $config['gallery']['layout'] ?? 'justified',
+                'source' => $config['gallery']['source'] ?? 'page',
+                'rowHeight' => (int)($config['gallery']['rowHeight'] ?? 200),
+                'margins' => (int)($config['gallery']['margins'] ?? 4),
+                'columns' => (int)($config['gallery']['columns'] ?? 0),
+                'lastRow' => $config['gallery']['lastRow'] ?? 'nojustify',
+                'captions' => !empty($config['gallery']['captions']),
+                'sort' => $config['gallery']['sort'] ?? 'name',
+                'limit' => (int)($config['gallery']['limit'] ?? 0),
+                'radius' => (int)($config['gallery']['radius'] ?? 0),
+                'lightbox' => ($config['lightbox']['enabled'] ?? true) !== false,
+                'download' => !empty($config['lightbox']['download']),
+                'loop' => !empty($config['lightbox']['loop']),
+            ],
+        ];
+
+        $assets = $this->grav['assets'];
+        $assets->addInlineJs(
+            'window.__OPENGALLERY_ADMIN__ = ' . json_encode($payload, JSON_UNESCAPED_SLASHES) . ';',
+            ['priority' => 90]
+        );
+        $assets->addJs('plugin://opengallery/admin/tinymce/opengallery-boot.js', [
+            'loading' => 'defer',
+            'priority' => 91,
         ]);
     }
 

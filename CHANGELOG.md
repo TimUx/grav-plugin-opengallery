@@ -1,3 +1,11 @@
+# v1.2.0
+## 07/30/2026
+
+1. [](#new)
+    * TinyMCE toolbar button for [modern-editor](https://github.com/PeopleInside/modern-editor) (Admin Next) via auto-loading Admin2 widget enhancer
+    * Compatibility boot script for classic [tinymce-editor](https://github.com/newbthenewbd/grav-plugin-tinymce-editor)
+    * Insert dialog: source, layout, filters, lightbox options; wraps selected images when source=content
+
 # v1.1.0
 ## 07/30/2026
 

@@ -1,8 +1,8 @@
 name: OpenGallery
 slug: opengallery
 type: plugin
-version: 1.1.0
-description: Modern justified/grid image galleries with PhotoSwipe fullscreen lightbox and Admin editor integration for Grav 2.0.
+version: 1.2.0
+description: Modern justified/grid image galleries with PhotoSwipe fullscreen lightbox and Admin/TinyMCE editor integration for Grav 2.0.
 icon: picture-o
 author:
   name: TimUx

@@ -8,7 +8,7 @@ A Grav-2.0-ready alternative to [Shortcode Gallery++](https://github.com/sal0max
 - **[PhotoSwipe 5](https://photoswipe.com/)** fullscreen overlay (swipe, keyboard, pinch-zoom)
 - Multiple galleries per page
 - Auto-gallery from page media, filters, sort, limit
-- **Admin editor buttons** for [Editor Pro](https://getgrav.org/) / Admin Next and [NextGen Editor](https://getgrav.org/premium/nextgen-editor/docs)
+- **Admin editor buttons** for Editor Pro, NextGen Editor, and TinyMCE ([modern-editor](https://github.com/PeopleInside/modern-editor) / [tinymce-editor](https://github.com/newbthenewbd/grav-plugin-tinymce-editor))
 - Built on [Shortcode Core](https://learn.getgrav.org/20/content/creating-a-shortcode)
 
 ## Requirements
@@ -18,8 +18,10 @@ A Grav-2.0-ready alternative to [Shortcode Gallery++](https://github.com/sal0max
 
 Optional for toolbar UI:
 
-- **Editor Pro** / Admin Next → shortcode picker with attribute form
+- **Editor Pro** → shortcode picker with attribute form
 - **NextGen Editor** → dedicated Gallery button + settings panel
+- **modern-editor** (Admin Next / TinyMCE) → OpenGallery button in the TinyMCE toolbar
+- **tinymce-editor** (classic Admin) → same TinyMCE button via asset boot script
 
 ## Installation
 
@@ -77,14 +79,17 @@ Aliases: `[gallery]` and `[opengallery]`.
 
 ## Admin editor button
 
-Yes — when one of these editors is installed:
-
 | Editor | How it appears |
 |--------|----------------|
-| **Editor Pro / Admin Next** | Shortcode picker → **OpenGallery** group → configure layout, source, filters, lightbox options, then insert `[gallery]…[/gallery]` |
-| **NextGen Editor** | Toolbar group **OpenGallery** → **Gallery** block with attribute panel |
+| **[modern-editor](https://github.com/PeopleInside/modern-editor)** (Admin Next + TinyMCE) | Toolbar button **OpenGallery** → dialog → inserts shortcode (default: page media) |
+| **[tinymce-editor](https://github.com/newbthenewbd/grav-plugin-tinymce-editor)** | Same TinyMCE button (classic Admin assets) |
+| **Editor Pro** | Shortcode picker → **OpenGallery** group with attribute form |
+| **NextGen Editor** | Toolbar group **OpenGallery** → **Gallery** block |
+| Plain Markdown (Admin2 default) | No button — type the shortcode manually |
 
-Classic plain Markdown editors have no native shortcode UI; use the shortcode syntax above or enable Editor Pro / NextGen.
+### TinyMCE tip
+
+With modern-editor, prefer **Image source → Page media**, upload images to the page, then insert the gallery. Or select existing `<img>` tags in the editor and choose **Images in shortcode / selection** to wrap them.
 
 ## Shortcode parameters
 
