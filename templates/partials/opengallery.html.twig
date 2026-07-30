@@ -1,0 +1,51 @@
+{# OpenGallery: justified/grid thumbnails + PhotoSwipe lightbox #}
+{% set border = gallery.border >= 0 ? gallery.border : gallery.margins %}
+{% set aspect = gallery.aspect|default('auto') %}
+{% set aspect_css = aspect in ['auto', 'square'] ? '1 / 1' : aspect %}
+<div
+    id="{{ id }}"
+    class="opengallery opengallery--{{ gallery.layout|e('html_attr') }}{% if gallery.columns > 0 %} opengallery--cols{% endif %}{% if gallery.captions %} opengallery--captions{% endif %}{% if gallery.fadeIn %} opengallery--fade{% endif %}{% if gallery.class %} {{ gallery.class|e('html_attr') }}{% endif %}"
+    style="--og-margins: {{ gallery.margins }}px; --og-row-height: {{ gallery.rowHeight }}px; --og-border: {{ border }}px; --og-radius: {{ gallery.radius }}px; --og-columns: {{ gallery.columns > 0 ? gallery.columns : 3 }}; --og-aspect: {{ aspect_css }};"
+    data-og-layout="{{ gallery.layout|e('html_attr') }}"
+    data-og-row-height="{{ gallery.rowHeight }}"
+    data-og-margins="{{ gallery.margins }}"
+    data-og-last-row="{{ gallery.lastRow|e('html_attr') }}"
+    data-og-lightbox="{{ lightbox|json_encode|e('html_attr') }}"
+    role="list"
+    aria-label="Gallery"
+>
+{% for image in images %}
+    {% if lightbox.enabled %}
+    <a
+        class="opengallery__item"
+        href="{{ image.src|e('html_attr') }}"
+        {% if image.width %}data-pswp-width="{{ image.width }}"{% endif %}
+        {% if image.height %}data-pswp-height="{{ image.height }}"{% endif %}
+        target="_blank"
+        rel="noreferrer"
+        role="listitem"
+        aria-label="{{ (image.alt ?: image.filename)|e('html_attr') }}"
+    >
+    {% else %}
+    <figure class="opengallery__item opengallery__item--static" role="listitem">
+    {% endif %}
+        {% if image.thumb_html %}
+            {{ image.thumb_html|raw }}
+        {% elseif image.fallback_img %}
+            {{ image.fallback_img|raw }}
+        {% else %}
+            <img src="{{ image.src|e('html_attr') }}" alt="{{ image.alt|e('html_attr') }}" loading="lazy" decoding="async">
+        {% endif %}
+        {% if gallery.captions and image.alt %}
+            <span class="opengallery__caption">{{ image.alt }}</span>
+        {% endif %}
+        {% if lightbox.enabled and lightbox.captions and image.caption %}
+            <span class="opengallery__lb-caption" hidden>{{ image.caption|raw }}</span>
+        {% endif %}
+    {% if lightbox.enabled %}
+    </a>
+    {% else %}
+    </figure>
+    {% endif %}
+{% endfor %}
+</div>

@@ -1,0 +1,36 @@
+enabled: true
+
+gallery:
+  layout: justified
+  source: content
+  rowHeight: 200
+  margins: 4
+  columns: 0
+  lastRow: nojustify
+  captions: false
+  border: 0
+  radius: 0
+  resizeFactor: 2
+  sort: name
+  limit: 0
+  include: ''
+  exclude: ''
+  fadeIn: true
+  aspect: auto
+
+lightbox:
+  enabled: true
+  bgOpacity: 0.9
+  spacing: 0.1
+  allowPanToNext: true
+  loop: false
+  pinchToClose: true
+  closeOnVerticalDrag: true
+  showHideAnimationType: zoom
+  imageClickAction: zoom
+  tapAction: toggle-controls
+  doubleTapAction: zoom
+  captions: true
+  download: false
+  counter: true
+  maxZoomLevel: 4

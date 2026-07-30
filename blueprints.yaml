@@ -1,0 +1,289 @@
+name: OpenGallery
+slug: opengallery
+type: plugin
+version: 1.1.0
+description: Modern justified/grid image galleries with PhotoSwipe fullscreen lightbox and Admin editor integration for Grav 2.0.
+icon: picture-o
+author:
+  name: TimUx
+homepage: https://github.com/TimUx/grav-plugin-opengallery
+keywords: grav, plugin, shortcode, gallery, photoswipe, lightbox, justified, editor-pro, nextgen
+bugs: https://github.com/TimUx/grav-plugin-opengallery/issues
+docs: https://github.com/TimUx/grav-plugin-opengallery/blob/main/README.md
+license: MIT
+
+dependencies:
+  - { name: grav, version: '>=2.0.0' }
+  - { name: shortcode-core }
+
+compatibility:
+  grav:
+    - '2.0'
+
+form:
+  validation: strict
+  fields:
+    enabled:
+      type: toggle
+      label: PLUGIN_ADMIN.PLUGIN_STATUS
+      highlight: 1
+      default: 1
+      options:
+        1: PLUGIN_ADMIN.ENABLED
+        0: PLUGIN_ADMIN.DISABLED
+      validate:
+        type: bool
+
+    gallery:
+      type: section
+      title: PLUGIN_OPENGALLERY.GALLERY_SETTINGS
+      underline: true
+      fields:
+        gallery.layout:
+          label: PLUGIN_OPENGALLERY.LAYOUT
+          help: PLUGIN_OPENGALLERY.LAYOUT_HELP
+          type: select
+          options:
+            justified: justified
+            grid: grid
+          size: small
+        gallery.source:
+          label: PLUGIN_OPENGALLERY.SOURCE
+          help: PLUGIN_OPENGALLERY.SOURCE_HELP
+          type: select
+          options:
+            content: content
+            page: page
+            both: both
+          size: small
+        gallery.rowHeight:
+          label: PLUGIN_OPENGALLERY.ROW_HEIGHT
+          help: PLUGIN_OPENGALLERY.ROW_HEIGHT_HELP
+          type: number
+          validate:
+            min: 40
+          size: small
+        gallery.margins:
+          label: PLUGIN_OPENGALLERY.MARGINS
+          help: PLUGIN_OPENGALLERY.MARGINS_HELP
+          type: number
+          validate:
+            min: 0
+          size: small
+        gallery.columns:
+          label: PLUGIN_OPENGALLERY.COLUMNS
+          help: PLUGIN_OPENGALLERY.COLUMNS_HELP
+          type: number
+          validate:
+            min: 0
+          size: small
+        gallery.lastRow:
+          label: PLUGIN_OPENGALLERY.LAST_ROW
+          help: PLUGIN_OPENGALLERY.LAST_ROW_HELP
+          type: select
+          options:
+            justify: justify
+            nojustify: nojustify
+            hide: hide
+            center: center
+            right: right
+          size: small
+        gallery.captions:
+          label: PLUGIN_OPENGALLERY.CAPTIONS
+          help: PLUGIN_OPENGALLERY.CAPTIONS_HELP
+          type: toggle
+          highlight: 1
+          options:
+            1: PLUGIN_ADMIN.ENABLED
+            0: PLUGIN_ADMIN.DISABLED
+          validate:
+            type: bool
+        gallery.border:
+          label: PLUGIN_OPENGALLERY.BORDER
+          help: PLUGIN_OPENGALLERY.BORDER_HELP
+          type: number
+          validate:
+            min: -1
+          size: small
+        gallery.radius:
+          label: PLUGIN_OPENGALLERY.RADIUS
+          help: PLUGIN_OPENGALLERY.RADIUS_HELP
+          type: number
+          validate:
+            min: 0
+          size: small
+        gallery.resizeFactor:
+          label: PLUGIN_OPENGALLERY.RESIZE_FACTOR
+          help: PLUGIN_OPENGALLERY.RESIZE_FACTOR_HELP
+          type: select
+          default: 2
+          options:
+            1: PLUGIN_OPENGALLERY.RESIZE_FACTOR_1
+            "1.5": PLUGIN_OPENGALLERY.RESIZE_FACTOR_1_5
+            2: PLUGIN_OPENGALLERY.RESIZE_FACTOR_2
+            "2.5": PLUGIN_OPENGALLERY.RESIZE_FACTOR_2_5
+            3: PLUGIN_OPENGALLERY.RESIZE_FACTOR_3
+          size: medium
+        gallery.sort:
+          label: PLUGIN_OPENGALLERY.SORT
+          help: PLUGIN_OPENGALLERY.SORT_HELP
+          type: select
+          options:
+            name: name
+            date: date
+            random: random
+          size: small
+        gallery.limit:
+          label: PLUGIN_OPENGALLERY.LIMIT
+          help: PLUGIN_OPENGALLERY.LIMIT_HELP
+          type: number
+          validate:
+            min: 0
+          size: small
+        gallery.include:
+          label: PLUGIN_OPENGALLERY.INCLUDE
+          help: PLUGIN_OPENGALLERY.INCLUDE_HELP
+          type: text
+        gallery.exclude:
+          label: PLUGIN_OPENGALLERY.EXCLUDE
+          help: PLUGIN_OPENGALLERY.EXCLUDE_HELP
+          type: text
+        gallery.fadeIn:
+          label: PLUGIN_OPENGALLERY.FADE_IN
+          help: PLUGIN_OPENGALLERY.FADE_IN_HELP
+          type: toggle
+          highlight: 1
+          options:
+            1: PLUGIN_ADMIN.ENABLED
+            0: PLUGIN_ADMIN.DISABLED
+          validate:
+            type: bool
+        gallery.aspect:
+          label: PLUGIN_OPENGALLERY.ASPECT
+          help: PLUGIN_OPENGALLERY.ASPECT_HELP
+          type: select
+          options:
+            auto: auto / 1:1
+            "4 / 3": 4:3
+            "16 / 9": 16:9
+            "3 / 2": 3:2
+            "1 / 1": 1:1
+          size: small
+
+    lightbox:
+      type: section
+      title: PLUGIN_OPENGALLERY.LIGHTBOX_SETTINGS
+      underline: true
+      fields:
+        lightbox.enabled:
+          label: PLUGIN_OPENGALLERY.LB_ENABLED
+          help: PLUGIN_OPENGALLERY.LB_ENABLED_HELP
+          type: toggle
+          highlight: 1
+          options:
+            1: PLUGIN_ADMIN.ENABLED
+            0: PLUGIN_ADMIN.DISABLED
+          validate:
+            type: bool
+        lightbox.showHideAnimationType:
+          label: PLUGIN_OPENGALLERY.ANIMATION
+          type: select
+          options:
+            zoom: zoom
+            fade: fade
+            none: none
+          size: small
+        lightbox.bgOpacity:
+          label: PLUGIN_OPENGALLERY.BG_OPACITY
+          help: PLUGIN_OPENGALLERY.BG_OPACITY_HELP
+          type: number
+          validate:
+            min: 0
+            max: 1
+            step: 0.05
+          size: small
+        lightbox.spacing:
+          label: PLUGIN_OPENGALLERY.SPACING
+          help: PLUGIN_OPENGALLERY.SPACING_HELP
+          type: number
+          validate:
+            min: 0
+            max: 1
+            step: 0.05
+          size: small
+        lightbox.loop:
+          label: PLUGIN_OPENGALLERY.LOOP
+          help: PLUGIN_OPENGALLERY.LOOP_HELP
+          type: toggle
+          highlight: 1
+          options:
+            1: PLUGIN_ADMIN.ENABLED
+            0: PLUGIN_ADMIN.DISABLED
+          validate:
+            type: bool
+        lightbox.pinchToClose:
+          label: PLUGIN_OPENGALLERY.PINCH_TO_CLOSE
+          type: toggle
+          highlight: 1
+          options:
+            1: PLUGIN_ADMIN.ENABLED
+            0: PLUGIN_ADMIN.DISABLED
+          validate:
+            type: bool
+        lightbox.closeOnVerticalDrag:
+          label: PLUGIN_OPENGALLERY.CLOSE_ON_VERTICAL_DRAG
+          type: toggle
+          highlight: 1
+          options:
+            1: PLUGIN_ADMIN.ENABLED
+            0: PLUGIN_ADMIN.DISABLED
+          validate:
+            type: bool
+        lightbox.captions:
+          label: PLUGIN_OPENGALLERY.LB_CAPTIONS
+          help: PLUGIN_OPENGALLERY.LB_CAPTIONS_HELP
+          type: toggle
+          highlight: 1
+          options:
+            1: PLUGIN_ADMIN.ENABLED
+            0: PLUGIN_ADMIN.DISABLED
+          validate:
+            type: bool
+        lightbox.download:
+          label: PLUGIN_OPENGALLERY.DOWNLOAD
+          help: PLUGIN_OPENGALLERY.DOWNLOAD_HELP
+          type: toggle
+          highlight: 1
+          options:
+            1: PLUGIN_ADMIN.ENABLED
+            0: PLUGIN_ADMIN.DISABLED
+          validate:
+            type: bool
+        lightbox.counter:
+          label: PLUGIN_OPENGALLERY.COUNTER
+          help: PLUGIN_OPENGALLERY.COUNTER_HELP
+          type: toggle
+          highlight: 1
+          options:
+            1: PLUGIN_ADMIN.ENABLED
+            0: PLUGIN_ADMIN.DISABLED
+          validate:
+            type: bool
+        lightbox.maxZoomLevel:
+          label: PLUGIN_OPENGALLERY.MAX_ZOOM
+          help: PLUGIN_OPENGALLERY.MAX_ZOOM_HELP
+          type: number
+          validate:
+            min: 1
+            max: 10
+            step: 0.5
+          size: small
+        lightbox.imageClickAction:
+          label: PLUGIN_OPENGALLERY.IMAGE_CLICK
+          type: select
+          options:
+            zoom: zoom
+            close: close
+            next: next
+            "zoom-or-close": zoom-or-close
+          size: small
