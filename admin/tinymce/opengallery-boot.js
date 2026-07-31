@@ -32,10 +32,11 @@
   function patch(tinymce) {
     if (!tinymce || tinymce.__opengalleryPatched) return;
     tinymce.__opengalleryPatched = true;
+    var i18n = (window.__OPENGALLERY_ADMIN__ && window.__OPENGALLERY_ADMIN__.i18n) || {};
     tinymce.PluginManager.add('opengallery', function (editor) {
       editor.ui.registry.addButton('opengallery', {
-        text: 'Gallery',
-        tooltip: 'Insert OpenGallery',
+        text: i18n.EDITOR_TITLE || 'Gallery',
+        tooltip: i18n.BUTTON_TOOLTIP || 'Insert OpenGallery',
         onAction: function () {
           editor.insertContent('<p>[gallery source="page"]</p><p>[/gallery]</p>');
         }

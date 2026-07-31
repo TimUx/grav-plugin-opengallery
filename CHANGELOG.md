@@ -1,3 +1,11 @@
+# v1.3.2
+## 07/31/2026
+
+1. [](#new)
+    * Multilanguage support via `languages.yaml` (**en**, **de**, **fr**, **es**, **it**)
+    * Frontend strings (ARIA label, lightbox download, parser error) follow the active Grav language
+    * Admin / TinyMCE / Editor Pro / NextGen UI labels are translated
+
 # v1.3.1
 ## 07/31/2026
 

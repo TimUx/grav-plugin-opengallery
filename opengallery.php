@@ -60,7 +60,7 @@ class OpengalleryPlugin extends Plugin
         $widgets[] = [
             'id' => 'opengallery-tinymce',
             'plugin' => 'opengallery',
-            'label' => 'OpenGallery TinyMCE',
+            'label' => $this->t('ADMIN.WIDGET_LABEL', 'OpenGallery TinyMCE'),
             'icon' => 'images',
             'showFab' => false,
             'autoLoad' => true,
@@ -96,6 +96,8 @@ class OpengalleryPlugin extends Plugin
 
         $payload = [
             'baseUrl' => $baseUrl,
+            'lang' => $this->activeLanguage(),
+            'i18n' => $this->adminI18n(),
             'defaults' => [
                 'layout' => isset($gallery['layout']) ? $gallery['layout'] : 'justified',
                 'source' => isset($gallery['source']) ? $gallery['source'] : 'page',
@@ -186,121 +188,212 @@ class OpengalleryPlugin extends Plugin
         }
         $gallery = isset($config['gallery']) && is_array($config['gallery']) ? $config['gallery'] : [];
         $lightbox = isset($config['lightbox']) && is_array($config['lightbox']) ? $config['lightbox'] : [];
+        $a = $this->adminI18n();
 
         $icon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>';
 
         $shortcodes[] = [
             'name' => 'gallery',
-            'title' => 'OpenGallery',
-            'description' => 'Justified/grid image gallery with fullscreen PhotoSwipe lightbox',
+            'title' => $a['EDITOR_TITLE'],
+            'description' => $a['EDITOR_DESCRIPTION'],
             'type' => 'block',
             'hasContent' => true,
             'category' => 'media',
-            'group' => 'OpenGallery',
+            'group' => $a['EDITOR_GROUP'],
             'icon' => $icon,
             'plugin' => 'opengallery',
             'titleBarAttributes' => ['layout', 'source', 'rowHeight'],
             'attributes' => [
                 'layout' => [
                     'type' => 'select',
-                    'title' => 'Layout',
+                    'title' => $a['LAYOUT'],
                     'options' => ['justified', 'grid'],
                     'default' => isset($gallery['layout']) ? $gallery['layout'] : 'justified',
                 ],
                 'source' => [
                     'type' => 'select',
-                    'title' => 'Image source',
+                    'title' => $a['SOURCE'],
                     'options' => ['content', 'page', 'both'],
                     'default' => isset($gallery['source']) ? $gallery['source'] : 'content',
-                    'description' => 'content = Markdown images inside the shortcode; page = all page media; both = merge',
+                    'description' => $this->t('SOURCE_HELP', 'content = Markdown images inside the shortcode; page = all page media; both = merge'),
                 ],
                 'rowHeight' => [
                     'type' => 'number',
-                    'title' => 'Row / thumb height',
+                    'title' => $a['ROW_HEIGHT'],
                     'default' => (int)(isset($gallery['rowHeight']) ? $gallery['rowHeight'] : 200),
                     'min' => 40,
                 ],
                 'margins' => [
                     'type' => 'number',
-                    'title' => 'Gap (px)',
+                    'title' => $a['MARGINS'],
                     'default' => (int)(isset($gallery['margins']) ? $gallery['margins'] : 4),
                     'min' => 0,
                 ],
                 'columns' => [
                     'type' => 'number',
-                    'title' => 'Grid columns',
+                    'title' => $a['COLUMNS'],
                     'default' => (int)(isset($gallery['columns']) ? $gallery['columns'] : 0),
                     'min' => 0,
-                    'description' => '0 = auto-fill (grid layout only)',
+                    'description' => $this->t('COLUMNS_HELP', '0 = auto-fill (grid layout only)'),
                 ],
                 'lastRow' => [
                     'type' => 'select',
-                    'title' => 'Last row',
+                    'title' => $a['LAST_ROW'],
                     'options' => ['justify', 'nojustify', 'hide', 'center', 'right'],
                     'default' => isset($gallery['lastRow']) ? $gallery['lastRow'] : 'nojustify',
                 ],
                 'captions' => [
                     'type' => 'select',
-                    'title' => 'Hover captions',
+                    'title' => $a['CAPTIONS'],
                     'options' => ['false', 'true'],
                     'default' => !empty($gallery['captions']) ? 'true' : 'false',
                 ],
                 'include' => [
                     'type' => 'string',
-                    'title' => 'Include filter',
+                    'title' => $this->t('INCLUDE', 'Include filter'),
                     'default' => '',
-                    'description' => 'Comma-separated globs, e.g. *.jpg, hero-*',
+                    'description' => $this->t('INCLUDE_HELP', 'Comma-separated globs, e.g. *.jpg, hero-*'),
                 ],
                 'exclude' => [
                     'type' => 'string',
-                    'title' => 'Exclude filter',
+                    'title' => $this->t('EXCLUDE', 'Exclude filter'),
                     'default' => '',
                 ],
                 'limit' => [
                     'type' => 'number',
-                    'title' => 'Limit',
+                    'title' => $this->t('LIMIT', 'Limit'),
                     'default' => 0,
                     'min' => 0,
-                    'description' => '0 = no limit',
+                    'description' => $this->t('LIMIT_HELP', '0 = no limit'),
                 ],
                 'sort' => [
                     'type' => 'select',
-                    'title' => 'Sort',
+                    'title' => $a['SORT'],
                     'options' => ['name', 'date', 'random'],
                     'default' => isset($gallery['sort']) ? $gallery['sort'] : 'name',
                 ],
                 'lightbox' => [
                     'type' => 'select',
-                    'title' => 'Lightbox',
+                    'title' => $a['LIGHTBOX'],
                     'options' => ['true', 'false'],
                     'default' => 'true',
                 ],
                 'loop' => [
                     'type' => 'select',
-                    'title' => 'Loop slides',
+                    'title' => $a['LOOP'],
                     'options' => ['false', 'true'],
                     'default' => !empty($lightbox['loop']) ? 'true' : 'false',
                 ],
                 'download' => [
                     'type' => 'select',
-                    'title' => 'Download button',
+                    'title' => $a['DOWNLOAD'],
                     'options' => ['false', 'true'],
                     'default' => !empty($lightbox['download']) ? 'true' : 'false',
                 ],
                 'radius' => [
                     'type' => 'number',
-                    'title' => 'Corner radius (px)',
+                    'title' => $a['RADIUS'],
                     'default' => (int)(isset($gallery['radius']) ? $gallery['radius'] : 0),
                     'min' => 0,
                 ],
                 'class' => [
                     'type' => 'string',
-                    'title' => 'CSS class',
+                    'title' => $a['CLASS'],
                     'default' => '',
                 ],
             ],
         ];
 
         $event['shortcodes'] = $shortcodes;
+    }
+
+    /**
+     * @param string $key Relative key under PLUGIN_OPENGALLERY, or full PLUGIN_OPENGALLERY.* key
+     * @param string $default
+     * @return string
+     */
+    private function t($key, $default = '')
+    {
+        $full = (strpos($key, 'PLUGIN_OPENGALLERY.') === 0) ? $key : 'PLUGIN_OPENGALLERY.' . $key;
+        if (isset($this->grav['language'])) {
+            $translated = $this->grav['language']->translate($full);
+            if (is_string($translated) && $translated !== '' && $translated !== $full) {
+                return $translated;
+            }
+        }
+
+        return $default !== '' ? $default : $full;
+    }
+
+    /**
+     * @return string
+     */
+    private function activeLanguage()
+    {
+        if (isset($this->grav['language']) && method_exists($this->grav['language'], 'getLanguage')) {
+            $lang = (string)$this->grav['language']->getLanguage();
+            if ($lang !== '') {
+                return $lang;
+            }
+        }
+
+        return 'en';
+    }
+
+    /**
+     * Flat ADMIN UI strings for TinyMCE / Editor Pro / NextGen.
+     *
+     * @return array
+     */
+    private function adminI18n()
+    {
+        $keys = [
+            'WIDGET_LABEL' => 'OpenGallery TinyMCE',
+            'EDITOR_TITLE' => 'OpenGallery',
+            'EDITOR_GROUP' => 'OpenGallery',
+            'EDITOR_DESCRIPTION' => 'Justified/grid image gallery with fullscreen PhotoSwipe lightbox',
+            'BUTTON_TOOLTIP' => 'Insert OpenGallery',
+            'INSERT' => 'Insert gallery',
+            'CANCEL' => 'Cancel',
+            'SOURCE' => 'Image source',
+            'SOURCE_PAGE' => 'Page media (recommended)',
+            'SOURCE_CONTENT' => 'Images in shortcode / selection',
+            'SOURCE_BOTH' => 'Both',
+            'LAYOUT' => 'Layout',
+            'LAYOUT_JUSTIFIED' => 'Justified',
+            'LAYOUT_GRID' => 'Grid',
+            'ROW_HEIGHT' => 'Row / thumb height (px)',
+            'MARGINS' => 'Gap (px)',
+            'COLUMNS' => 'Grid columns (0 = auto)',
+            'LAST_ROW' => 'Last row',
+            'LAST_ROW_LEFT' => 'Left (nojustify)',
+            'LAST_ROW_JUSTIFY' => 'Justify',
+            'LAST_ROW_CENTER' => 'Center',
+            'LAST_ROW_RIGHT' => 'Right',
+            'LAST_ROW_HIDE' => 'Hide',
+            'SORT' => 'Sort',
+            'SORT_NAME' => 'Name',
+            'SORT_DATE' => 'Date',
+            'SORT_RANDOM' => 'Random',
+            'INCLUDE' => 'Include filter (e.g. *.jpg, hero-*)',
+            'EXCLUDE' => 'Exclude filter (e.g. banner*)',
+            'LIMIT' => 'Limit (0 = all)',
+            'RADIUS' => 'Corner radius (px)',
+            'CAPTIONS' => 'Hover captions',
+            'LIGHTBOX' => 'Lightbox',
+            'DOWNLOAD' => 'Download button',
+            'LOOP' => 'Loop slides',
+            'CLASS' => 'CSS class',
+            'ON' => 'On',
+            'OFF' => 'Off',
+            'PLACEHOLDER_HINT' => 'Add Markdown images here, or set source to page to use page media.',
+        ];
+
+        $out = [];
+        foreach ($keys as $key => $default) {
+            $out[$key] = $this->t('ADMIN.' . $key, $default);
+        }
+
+        return $out;
     }
 }

@@ -11,6 +11,7 @@ Modern image galleries with fullscreen lightbox for **Grav CMS 1.7 and 2.0**.
 - **Admin editor buttons** for Editor Pro, NextGen Editor, and TinyMCE ([modern-editor](https://github.com/PeopleInside/modern-editor) / [tinymce-editor](https://github.com/newbthenewbd/grav-plugin-tinymce-editor))
 - Built on [Shortcode Core](https://learn.getgrav.org/20/content/creating-a-shortcode)
 - Declared Grav compatibility: `1.7` + `2.0` ([compatibility flag](https://learn.getgrav.org/20/plugins/plugin-compatibility))
+- Multilanguage UI: English, German, French, Spanish, Italian
 
 ## Requirements
 
@@ -123,6 +124,10 @@ With modern-editor, prefer **Image source → Page media**, upload images to the
 | `descEnabled` | `true`/`false` | Lightbox captions |
 
 Defaults: Admin → Plugins → OpenGallery.
+
+## Multilanguage
+
+UI strings (Admin blueprints, editor dialogs, lightbox download label, ARIA) live in `languages.yaml` for **en**, **de**, **fr**, **es**, and **it**. Grav picks the active language automatically; add further locales by extending that file under `PLUGIN_OPENGALLERY`.
 
 ## Credits
 

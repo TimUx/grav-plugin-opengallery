@@ -2,6 +2,10 @@
 {% set border = gallery.border >= 0 ? gallery.border : gallery.margins %}
 {% set aspect = gallery.aspect|default('auto') %}
 {% set aspect_css = aspect in ['auto', 'square'] ? '1 / 1' : aspect %}
+{% set aria_gallery = i18n.aria_gallery|default('PLUGIN_OPENGALLERY.FRONTEND.ARIA_GALLERY'|t) %}
+{% set i18n_payload = {
+    download: i18n.download|default('PLUGIN_OPENGALLERY.FRONTEND.DOWNLOAD'|t)
+} %}
 <div
     id="{{ id }}"
     class="opengallery opengallery--{{ gallery.layout|e('html_attr') }}{% if gallery.columns > 0 %} opengallery--cols{% endif %}{% if gallery.captions %} opengallery--captions{% endif %}{% if gallery.fadeIn %} opengallery--fade{% endif %}{% if gallery.class %} {{ gallery.class|e('html_attr') }}{% endif %}"
@@ -11,8 +15,9 @@
     data-og-margins="{{ gallery.margins }}"
     data-og-last-row="{{ gallery.lastRow|e('html_attr') }}"
     data-og-lightbox="{{ lightbox|json_encode|e('html_attr') }}"
+    data-og-i18n="{{ i18n_payload|json_encode|e('html_attr') }}"
     role="list"
-    aria-label="Gallery"
+    aria-label="{{ aria_gallery|e('html_attr') }}"
 >
 {% for image in images %}
     {% if lightbox.enabled %}

@@ -29,6 +29,211 @@
     loop: false
   };
 
+  var I18N_FALLBACK = {
+    en: {
+      EDITOR_TITLE: 'OpenGallery',
+      BUTTON_TOOLTIP: 'Insert OpenGallery',
+      INSERT: 'Insert gallery',
+      CANCEL: 'Cancel',
+      SOURCE: 'Image source',
+      SOURCE_PAGE: 'Page media (recommended)',
+      SOURCE_CONTENT: 'Images in shortcode / selection',
+      SOURCE_BOTH: 'Both',
+      LAYOUT: 'Layout',
+      LAYOUT_JUSTIFIED: 'Justified',
+      LAYOUT_GRID: 'Grid',
+      ROW_HEIGHT: 'Row / thumb height (px)',
+      MARGINS: 'Gap (px)',
+      COLUMNS: 'Grid columns (0 = auto)',
+      LAST_ROW: 'Last row',
+      LAST_ROW_LEFT: 'Left (nojustify)',
+      LAST_ROW_JUSTIFY: 'Justify',
+      LAST_ROW_CENTER: 'Center',
+      LAST_ROW_RIGHT: 'Right',
+      LAST_ROW_HIDE: 'Hide',
+      SORT: 'Sort',
+      SORT_NAME: 'Name',
+      SORT_DATE: 'Date',
+      SORT_RANDOM: 'Random',
+      INCLUDE: 'Include filter (e.g. *.jpg, hero-*)',
+      EXCLUDE: 'Exclude filter (e.g. banner*)',
+      LIMIT: 'Limit (0 = all)',
+      RADIUS: 'Corner radius (px)',
+      CAPTIONS: 'Hover captions',
+      LIGHTBOX: 'Lightbox',
+      DOWNLOAD: 'Download button',
+      LOOP: 'Loop slides',
+      CLASS: 'CSS class',
+      ON: 'On',
+      OFF: 'Off'
+    },
+    de: {
+      EDITOR_TITLE: 'OpenGallery',
+      BUTTON_TOOLTIP: 'OpenGallery einfügen',
+      INSERT: 'Galerie einfügen',
+      CANCEL: 'Abbrechen',
+      SOURCE: 'Bildquelle',
+      SOURCE_PAGE: 'Seitenmedien (empfohlen)',
+      SOURCE_CONTENT: 'Bilder im Shortcode / Auswahl',
+      SOURCE_BOTH: 'Beides',
+      LAYOUT: 'Layout',
+      LAYOUT_JUSTIFIED: 'Justified',
+      LAYOUT_GRID: 'Grid',
+      ROW_HEIGHT: 'Zeilen- / Thumbnail-Höhe (px)',
+      MARGINS: 'Abstand (px)',
+      COLUMNS: 'Grid-Spalten (0 = auto)',
+      LAST_ROW: 'Letzte Zeile',
+      LAST_ROW_LEFT: 'Links (nojustify)',
+      LAST_ROW_JUSTIFY: 'Justify',
+      LAST_ROW_CENTER: 'Zentriert',
+      LAST_ROW_RIGHT: 'Rechts',
+      LAST_ROW_HIDE: 'Ausblenden',
+      SORT: 'Sortierung',
+      SORT_NAME: 'Name',
+      SORT_DATE: 'Datum',
+      SORT_RANDOM: 'Zufällig',
+      INCLUDE: 'Include-Filter (z. B. *.jpg, hero-*)',
+      EXCLUDE: 'Exclude-Filter (z. B. banner*)',
+      LIMIT: 'Limit (0 = alle)',
+      RADIUS: 'Eckenradius (px)',
+      CAPTIONS: 'Hover-Beschriftungen',
+      LIGHTBOX: 'Lightbox',
+      DOWNLOAD: 'Download-Button',
+      LOOP: 'Slides wiederholen',
+      CLASS: 'CSS-Klasse',
+      ON: 'An',
+      OFF: 'Aus'
+    },
+    fr: {
+      EDITOR_TITLE: 'OpenGallery',
+      BUTTON_TOOLTIP: 'Insérer OpenGallery',
+      INSERT: 'Insérer la galerie',
+      CANCEL: 'Annuler',
+      SOURCE: "Source des images",
+      SOURCE_PAGE: 'Médias de la page (recommandé)',
+      SOURCE_CONTENT: 'Images dans le shortcode / sélection',
+      SOURCE_BOTH: 'Les deux',
+      LAYOUT: 'Disposition',
+      LAYOUT_JUSTIFIED: 'Justified',
+      LAYOUT_GRID: 'Grille',
+      ROW_HEIGHT: 'Hauteur de ligne (px)',
+      MARGINS: 'Écart (px)',
+      COLUMNS: 'Colonnes (0 = auto)',
+      LAST_ROW: 'Dernière ligne',
+      LAST_ROW_LEFT: 'Gauche (nojustify)',
+      LAST_ROW_JUSTIFY: 'Justify',
+      LAST_ROW_CENTER: 'Centre',
+      LAST_ROW_RIGHT: 'Droite',
+      LAST_ROW_HIDE: 'Masquer',
+      SORT: 'Tri',
+      SORT_NAME: 'Nom',
+      SORT_DATE: 'Date',
+      SORT_RANDOM: 'Aléatoire',
+      INCLUDE: "Filtre d'inclusion (ex. *.jpg, hero-*)",
+      EXCLUDE: "Filtre d'exclusion (ex. banner*)",
+      LIMIT: 'Limite (0 = toutes)',
+      RADIUS: 'Rayon des coins (px)',
+      CAPTIONS: 'Légendes au survol',
+      LIGHTBOX: 'Lightbox',
+      DOWNLOAD: 'Bouton de téléchargement',
+      LOOP: 'Boucler les diapositives',
+      CLASS: 'Classe CSS',
+      ON: 'Oui',
+      OFF: 'Non'
+    },
+    es: {
+      EDITOR_TITLE: 'OpenGallery',
+      BUTTON_TOOLTIP: 'Insertar OpenGallery',
+      INSERT: 'Insertar galería',
+      CANCEL: 'Cancelar',
+      SOURCE: 'Fuente de imágenes',
+      SOURCE_PAGE: 'Medios de la página (recomendado)',
+      SOURCE_CONTENT: 'Imágenes en el shortcode / selección',
+      SOURCE_BOTH: 'Ambos',
+      LAYOUT: 'Diseño',
+      LAYOUT_JUSTIFIED: 'Justified',
+      LAYOUT_GRID: 'Cuadrícula',
+      ROW_HEIGHT: 'Altura de fila (px)',
+      MARGINS: 'Separación (px)',
+      COLUMNS: 'Columnas (0 = auto)',
+      LAST_ROW: 'Última fila',
+      LAST_ROW_LEFT: 'Izquierda (nojustify)',
+      LAST_ROW_JUSTIFY: 'Justify',
+      LAST_ROW_CENTER: 'Centro',
+      LAST_ROW_RIGHT: 'Derecha',
+      LAST_ROW_HIDE: 'Ocultar',
+      SORT: 'Orden',
+      SORT_NAME: 'Nombre',
+      SORT_DATE: 'Fecha',
+      SORT_RANDOM: 'Aleatorio',
+      INCLUDE: 'Filtro de inclusión (p. ej. *.jpg, hero-*)',
+      EXCLUDE: 'Filtro de exclusión (p. ej. banner*)',
+      LIMIT: 'Límite (0 = todas)',
+      RADIUS: 'Radio de esquina (px)',
+      CAPTIONS: 'Leyendas al pasar el ratón',
+      LIGHTBOX: 'Lightbox',
+      DOWNLOAD: 'Botón de descarga',
+      LOOP: 'Repetir diapositivas',
+      CLASS: 'Clase CSS',
+      ON: 'Sí',
+      OFF: 'No'
+    },
+    it: {
+      EDITOR_TITLE: 'OpenGallery',
+      BUTTON_TOOLTIP: 'Inserisci OpenGallery',
+      INSERT: 'Inserisci galleria',
+      CANCEL: 'Annulla',
+      SOURCE: 'Origine immagini',
+      SOURCE_PAGE: 'Media della pagina (consigliato)',
+      SOURCE_CONTENT: 'Immagini nello shortcode / selezione',
+      SOURCE_BOTH: 'Entrambi',
+      LAYOUT: 'Layout',
+      LAYOUT_JUSTIFIED: 'Justified',
+      LAYOUT_GRID: 'Griglia',
+      ROW_HEIGHT: 'Altezza riga (px)',
+      MARGINS: 'Spazio (px)',
+      COLUMNS: 'Colonne (0 = auto)',
+      LAST_ROW: 'Ultima riga',
+      LAST_ROW_LEFT: 'Sinistra (nojustify)',
+      LAST_ROW_JUSTIFY: 'Justify',
+      LAST_ROW_CENTER: 'Centro',
+      LAST_ROW_RIGHT: 'Destra',
+      LAST_ROW_HIDE: 'Nascondi',
+      SORT: 'Ordinamento',
+      SORT_NAME: 'Nome',
+      SORT_DATE: 'Data',
+      SORT_RANDOM: 'Casuale',
+      INCLUDE: 'Filtro include (es. *.jpg, hero-*)',
+      EXCLUDE: 'Filtro exclude (es. banner*)',
+      LIMIT: 'Limite (0 = tutte)',
+      RADIUS: 'Raggio angoli (px)',
+      CAPTIONS: 'Didascalie al passaggio',
+      LIGHTBOX: 'Lightbox',
+      DOWNLOAD: 'Pulsante download',
+      LOOP: 'Loop slide',
+      CLASS: 'Classe CSS',
+      ON: 'Sì',
+      OFF: 'No'
+    }
+  };
+
+  function detectLang() {
+    var fromPhp = window.__OPENGALLERY_ADMIN__ && window.__OPENGALLERY_ADMIN__.lang;
+    if (fromPhp) {
+      return String(fromPhp).toLowerCase().slice(0, 2);
+    }
+    var htmlLang = (document.documentElement.lang || navigator.language || 'en').toLowerCase();
+    return htmlLang.slice(0, 2);
+  }
+
+  function getI18n() {
+    var fromPhp = window.__OPENGALLERY_ADMIN__ && window.__OPENGALLERY_ADMIN__.i18n;
+    if (fromPhp && typeof fromPhp === 'object') {
+      return fromPhp;
+    }
+    return I18N_FALLBACK[detectLang()] || I18N_FALLBACK.en;
+  }
+
   function boolLabel(value) {
     return value ? 'true' : 'false';
   }
@@ -83,9 +288,10 @@
     tinymce.PluginManager.add('opengallery', function (editor) {
       function openDialog() {
         var selected = editor.selection.getContent({ format: 'html' }) || '';
+        var t = getI18n();
 
         editor.windowManager.open({
-          title: 'OpenGallery',
+          title: t.EDITOR_TITLE || 'OpenGallery',
           size: 'medium',
           body: {
             type: 'panel',
@@ -93,129 +299,128 @@
               {
                 type: 'selectbox',
                 name: 'source',
-                label: 'Image source',
+                label: t.SOURCE,
                 items: [
-                  { text: 'Page media (recommended)', value: 'page' },
-                  { text: 'Images in shortcode / selection', value: 'content' },
-                  { text: 'Both', value: 'both' }
+                  { text: t.SOURCE_PAGE, value: 'page' },
+                  { text: t.SOURCE_CONTENT, value: 'content' },
+                  { text: t.SOURCE_BOTH, value: 'both' }
                 ]
               },
               {
                 type: 'selectbox',
                 name: 'layout',
-                label: 'Layout',
+                label: t.LAYOUT,
                 items: [
-                  { text: 'Justified', value: 'justified' },
-                  { text: 'Grid', value: 'grid' }
+                  { text: t.LAYOUT_JUSTIFIED, value: 'justified' },
+                  { text: t.LAYOUT_GRID, value: 'grid' }
                 ]
               },
               {
                 type: 'input',
                 name: 'rowHeight',
-                label: 'Row / thumb height (px)',
+                label: t.ROW_HEIGHT,
                 inputMode: 'numeric'
               },
               {
                 type: 'input',
                 name: 'margins',
-                label: 'Gap (px)',
+                label: t.MARGINS,
                 inputMode: 'numeric'
               },
               {
                 type: 'input',
                 name: 'columns',
-                label: 'Grid columns (0 = auto)',
+                label: t.COLUMNS,
                 inputMode: 'numeric'
               },
               {
                 type: 'selectbox',
                 name: 'lastRow',
-                label: 'Last row',
+                label: t.LAST_ROW,
                 items: [
-                  { text: 'Left (nojustify)', value: 'nojustify' },
-                  { text: 'Justify', value: 'justify' },
-                  { text: 'Center', value: 'center' },
-                  { text: 'Right', value: 'right' },
-                  { text: 'Hide', value: 'hide' }
+                  { text: t.LAST_ROW_LEFT, value: 'nojustify' },
+                  { text: t.LAST_ROW_JUSTIFY, value: 'justify' },
+                  { text: t.LAST_ROW_CENTER, value: 'center' },
+                  { text: t.LAST_ROW_RIGHT, value: 'right' },
+                  { text: t.LAST_ROW_HIDE, value: 'hide' }
                 ]
               },
               {
                 type: 'selectbox',
                 name: 'sort',
-                label: 'Sort',
+                label: t.SORT,
                 items: [
-                  { text: 'Name', value: 'name' },
-                  { text: 'Date', value: 'date' },
-                  { text: 'Random', value: 'random' }
+                  { text: t.SORT_NAME, value: 'name' },
+                  { text: t.SORT_DATE, value: 'date' },
+                  { text: t.SORT_RANDOM, value: 'random' }
                 ]
               },
               {
                 type: 'input',
                 name: 'include',
-                label: 'Include filter (e.g. *.jpg, hero-*)'
+                label: t.INCLUDE
               },
               {
                 type: 'input',
                 name: 'exclude',
-                label: 'Exclude filter (e.g. banner*)'
+                label: t.EXCLUDE
               },
               {
                 type: 'input',
                 name: 'limit',
-                label: 'Limit (0 = all)',
+                label: t.LIMIT,
                 inputMode: 'numeric'
               },
               {
                 type: 'input',
                 name: 'radius',
-                label: 'Corner radius (px)',
+                label: t.RADIUS,
                 inputMode: 'numeric'
               },
               {
                 type: 'selectbox',
                 name: 'captions',
-                label: 'Hover captions',
+                label: t.CAPTIONS,
                 items: [
-                  { text: 'Off', value: 'false' },
-                  { text: 'On', value: 'true' }
+                  { text: t.OFF, value: 'false' },
+                  { text: t.ON, value: 'true' }
                 ]
               },
               {
                 type: 'selectbox',
                 name: 'lightbox',
-                label: 'Lightbox',
+                label: t.LIGHTBOX,
                 items: [
-                  { text: 'On', value: 'true' },
-                  { text: 'Off', value: 'false' }
+                  { text: t.ON, value: 'true' },
+                  { text: t.OFF, value: 'false' }
                 ]
               },
               {
                 type: 'selectbox',
                 name: 'download',
-                label: 'Download button',
+                label: t.DOWNLOAD,
                 items: [
-                  { text: 'Off', value: 'false' },
-                  { text: 'On', value: 'true' }
+                  { text: t.OFF, value: 'false' },
+                  { text: t.ON, value: 'true' }
                 ]
               },
               {
                 type: 'selectbox',
                 name: 'loop',
-                label: 'Loop slides',
+                label: t.LOOP,
                 items: [
-                  { text: 'Off', value: 'false' },
-                  { text: 'On', value: 'true' }
+                  { text: t.OFF, value: 'false' },
+                  { text: t.ON, value: 'true' }
                 ]
               },
               {
                 type: 'input',
                 name: 'className',
-                label: 'CSS class'
+                label: t.CLASS
               }
             ]
           },
           initialData: {
-            // Prefer page media in TinyMCE — no need to paste images into the shortcode.
             source: 'page',
             layout: DEFAULTS.layout || 'justified',
             rowHeight: String(DEFAULTS.rowHeight || 200),
@@ -234,8 +439,8 @@
             className: ''
           },
           buttons: [
-            { type: 'cancel', text: 'Cancel' },
-            { type: 'submit', text: 'Insert gallery', buttonType: 'primary' }
+            { type: 'cancel', text: t.CANCEL },
+            { type: 'submit', text: t.INSERT, buttonType: 'primary' }
           ],
           onSubmit: function (api) {
             var data = api.getData();
@@ -246,7 +451,6 @@
             var html;
 
             if ((data.source === 'content' || data.source === 'both') && selected) {
-              // Wrap the current selection (typically <img> tags) with the shortcode.
               html =
                 '<p>' +
                 editor.dom.encode(open) +
@@ -256,7 +460,6 @@
                 editor.dom.encode(close) +
                 '</p>';
             } else {
-              // Empty gallery (page media) — one line per paragraph for Markdown round-trips.
               html = shortcode
                 .split('\n')
                 .filter(Boolean)
@@ -277,15 +480,16 @@
         '<svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="3" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="14" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="14" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
       );
 
+      var t = getI18n();
       editor.ui.registry.addButton('opengallery', {
         icon: 'opengallery',
-        tooltip: 'Insert OpenGallery',
+        tooltip: t.BUTTON_TOOLTIP || 'Insert OpenGallery',
         onAction: openDialog
       });
 
       editor.ui.registry.addMenuItem('opengallery', {
         icon: 'opengallery',
-        text: 'OpenGallery',
+        text: t.EDITOR_TITLE || 'OpenGallery',
         onAction: openDialog
       });
     });
@@ -313,7 +517,6 @@
         if (String(row).indexOf('opengallery') !== -1) {
           return row;
         }
-        // Append to last toolbar row
         if (index === toolbar.length - 1) {
           return String(row) + ' | opengallery';
         }
@@ -321,7 +524,9 @@
       });
     } else {
       toolbar = String(toolbar || '');
-      if (toolbar.indexOf('opengallery') === -1) {
+      if (toolbar.indexOf('opengallery') !== -1) {
+        // already present
+      } else {
         settings.toolbar = (toolbar ? toolbar + ' | ' : '') + 'opengallery';
       }
     }
@@ -356,13 +561,11 @@
       if (window.tinymce) {
         patchTinyMCE(window.tinymce);
       }
-      // Keep watching a while — modern-editor loads TinyMCE lazily per field.
       if (tries > 300) {
         clearInterval(timer);
       }
     }, 200);
 
-    // Also patch whenever a new editor is added after late load.
     var desc = Object.getOwnPropertyDescriptor(window, 'tinymce');
     if (!desc || desc.configurable) {
       var current = window.tinymce;
@@ -391,7 +594,6 @@
 
   watchForTinyMCE();
 
-  // Admin Next widget contract (showFab: false enhancer).
   var TAG = window.__GRAV_WIDGET_TAG;
   if (TAG && !customElements.get(TAG)) {
     customElements.define(

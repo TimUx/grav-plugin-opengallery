@@ -17,6 +17,14 @@
     }
   }
 
+  function parseI18n(el) {
+    try {
+      return JSON.parse(el.getAttribute('data-og-i18n') || '{}');
+    } catch (e) {
+      return {};
+    }
+  }
+
   function itemAspect(item) {
     var img = item.querySelector('img');
     var w = parseFloat(item.getAttribute('data-pswp-width') || 0);
@@ -282,14 +290,16 @@
           el.setAttribute('download', '');
           el.setAttribute('target', '_blank');
           el.setAttribute('rel', 'noopener');
-          el.setAttribute('aria-label', 'Download');
-          el.setAttribute('title', 'Download');
 
           function update() {
             var gallery = pswp.currSlide && pswp.currSlide.data && pswp.currSlide.data.element
               ? pswp.currSlide.data.element.closest('.opengallery')
               : null;
             var opts = gallery ? parseOptions(gallery) : {};
+            var i18n = gallery ? parseI18n(gallery) : {};
+            var downloadLabel = i18n.download || 'Download';
+            el.setAttribute('aria-label', downloadLabel);
+            el.setAttribute('title', downloadLabel);
             if (opts.download !== true) {
               el.style.display = 'none';
               return;

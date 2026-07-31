@@ -85,8 +85,11 @@ class OpenGalleryShortcode extends Shortcode
         }
 
         if (strpos($content, '<pre>') !== false) {
-            return '<p class="opengallery-error">[OpenGallery] Images were parsed as a code block. '
-                . 'Do not indent gallery images with a tab or more than three spaces.</p>';
+            $message = $this->translate(
+                'PLUGIN_OPENGALLERY.FRONTEND.ERROR_CODE_BLOCK',
+                '[OpenGallery] Images were parsed as a code block. Do not indent gallery images with a tab or more than three spaces.'
+            );
+            return '<p class="opengallery-error">' . htmlspecialchars($message, ENT_QUOTES | ENT_HTML5, 'UTF-8') . '</p>';
         }
 
         $images = $this->collectImages($content, $currentPage, $gallery);
@@ -108,7 +111,28 @@ class OpenGalleryShortcode extends Shortcode
             'gallery' => $gallery,
             'lightbox' => $lightbox,
             'images' => $images,
+            'i18n' => [
+                'aria_gallery' => $this->translate('PLUGIN_OPENGALLERY.FRONTEND.ARIA_GALLERY', 'Gallery'),
+                'download' => $this->translate('PLUGIN_OPENGALLERY.FRONTEND.DOWNLOAD', 'Download'),
+            ],
         ]);
+    }
+
+    /**
+     * @param string $key
+     * @param string $default
+     * @return string
+     */
+    private function translate($key, $default = '')
+    {
+        if (isset($this->grav['language'])) {
+            $translated = $this->grav['language']->translate($key);
+            if (is_string($translated) && $translated !== '' && $translated !== $key) {
+                return $translated;
+            }
+        }
+
+        return $default !== '' ? $default : $key;
     }
 
     /**
