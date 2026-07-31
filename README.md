@@ -1,5 +1,7 @@
 # OpenGallery Plugin
 
+**English** · [Deutsch](README.de.md)
+
 Modern image galleries with fullscreen lightbox for **Grav CMS 1.7 and 2.0**.
 
 - Justified or CSS-grid thumbnails (vanilla JS, no jQuery)

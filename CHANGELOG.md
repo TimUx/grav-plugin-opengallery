@@ -1,3 +1,9 @@
+# v1.3.1
+## 07/31/2026
+
+1. [](#improved)
+    * Documentation in English (`README.md`) and German (`README.de.md`)
+
 # v1.3.0
 ## 07/31/2026
 
