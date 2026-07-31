@@ -2,28 +2,31 @@
 
 namespace Grav\Plugin;
 
-use Grav\Common\Page\Interfaces\PageInterface;
 use Grav\Common\Plugin;
 use RocketTheme\Toolbox\Event\Event;
 
 /**
- * OpenGallery — modern justified/grid galleries + PhotoSwipe for Grav 2.0
+ * OpenGallery — justified/grid galleries + PhotoSwipe for Grav 1.7 and 2.0
  */
 class OpengalleryPlugin extends Plugin
 {
-    /** @var PageInterface|null */
+    /** @var \Grav\Common\Page\Interfaces\PageInterface|\Grav\Common\Page\Page|null */
     private $currentPage = null;
 
-    public static function getSubscribedEvents(): array
+    /**
+     * @return array
+     */
+    public static function getSubscribedEvents()
     {
         return [
             'onPluginsInitialized' => ['onPluginsInitialized', 0],
         ];
     }
 
-    public function onPluginsInitialized(): void
+    public function onPluginsInitialized()
     {
         // API/Admin2 hooks must register outside isAdmin() — JWT API requests are not "admin".
+        // Harmless on Grav 1.7 if those events never fire.
         $this->enable([
             'onApiFloatingWidgets' => ['onApiFloatingWidgets', 0],
             'onEditorProShortcodeRegister' => ['onEditorProShortcodeRegister', 0],
@@ -47,12 +50,13 @@ class OpengalleryPlugin extends Plugin
 
     /**
      * Admin2 auto-loading enhancer: patches TinyMCE used by modern-editor.
+     * Only relevant on Grav 2.0 + Admin2; ignored on Grav 1.7.
      *
-     * @see https://learn.getgrav.org/20/api/endpoints/admin-integration
+     * @param Event $event
      */
-    public function onApiFloatingWidgets(Event $event): void
+    public function onApiFloatingWidgets(Event $event)
     {
-        $widgets = $event['widgets'] ?? [];
+        $widgets = isset($event['widgets']) ? $event['widgets'] : [];
         $widgets[] = [
             'id' => 'opengallery-tinymce',
             'plugin' => 'opengallery',
@@ -66,18 +70,26 @@ class OpengalleryPlugin extends Plugin
     }
 
     /**
-     * Classic Admin asset injection (tinymce-editor / Admin 1.x).
-     * Also provides defaults for the TinyMCE dialog when assets render.
+     * Classic Admin asset injection (tinymce-editor / Admin 1.x / Admin2 when assets render).
      */
-    public function onAdminAssets(): void
+    public function onAdminAssets()
     {
         if (!$this->isAdmin()) {
             return;
         }
 
-        $config = $this->config->get('plugins.opengallery') ?? [];
+        $config = $this->config->get('plugins.opengallery', []);
+        if (!is_array($config)) {
+            $config = [];
+        }
+        $gallery = isset($config['gallery']) && is_array($config['gallery']) ? $config['gallery'] : [];
+        $lightbox = isset($config['lightbox']) && is_array($config['lightbox']) ? $config['lightbox'] : [];
+
         $base = $this->grav['locator']->findResource('plugin://opengallery', false);
-        $baseUrl = rtrim((string)($this->grav['base_url_relative'] ?? $this->grav['base_url'] ?? ''), '/');
+        $baseUrl = rtrim((string)$this->grav['base_url'], '/');
+        if (!empty($this->grav['base_url_relative'])) {
+            $baseUrl = rtrim((string)$this->grav['base_url_relative'], '/');
+        }
         if ($base) {
             $baseUrl .= '/' . ltrim(str_replace('\\', '/', (string)$base), '/');
         }
@@ -85,62 +97,72 @@ class OpengalleryPlugin extends Plugin
         $payload = [
             'baseUrl' => $baseUrl,
             'defaults' => [
-                'layout' => $config['gallery']['layout'] ?? 'justified',
-                'source' => $config['gallery']['source'] ?? 'page',
-                'rowHeight' => (int)($config['gallery']['rowHeight'] ?? 200),
-                'margins' => (int)($config['gallery']['margins'] ?? 4),
-                'columns' => (int)($config['gallery']['columns'] ?? 0),
-                'lastRow' => $config['gallery']['lastRow'] ?? 'nojustify',
-                'captions' => !empty($config['gallery']['captions']),
-                'sort' => $config['gallery']['sort'] ?? 'name',
-                'limit' => (int)($config['gallery']['limit'] ?? 0),
-                'radius' => (int)($config['gallery']['radius'] ?? 0),
-                'lightbox' => ($config['lightbox']['enabled'] ?? true) !== false,
-                'download' => !empty($config['lightbox']['download']),
-                'loop' => !empty($config['lightbox']['loop']),
+                'layout' => isset($gallery['layout']) ? $gallery['layout'] : 'justified',
+                'source' => isset($gallery['source']) ? $gallery['source'] : 'page',
+                'rowHeight' => (int)(isset($gallery['rowHeight']) ? $gallery['rowHeight'] : 200),
+                'margins' => (int)(isset($gallery['margins']) ? $gallery['margins'] : 4),
+                'columns' => (int)(isset($gallery['columns']) ? $gallery['columns'] : 0),
+                'lastRow' => isset($gallery['lastRow']) ? $gallery['lastRow'] : 'nojustify',
+                'captions' => !empty($gallery['captions']),
+                'sort' => isset($gallery['sort']) ? $gallery['sort'] : 'name',
+                'limit' => (int)(isset($gallery['limit']) ? $gallery['limit'] : 0),
+                'radius' => (int)(isset($gallery['radius']) ? $gallery['radius'] : 0),
+                'lightbox' => !isset($lightbox['enabled']) || $lightbox['enabled'] !== false,
+                'download' => !empty($lightbox['download']),
+                'loop' => !empty($lightbox['loop']),
             ],
         ];
 
         $assets = $this->grav['assets'];
+        // Positional args for Grav 1.7 Asset Manager compatibility.
         $assets->addInlineJs(
-            'window.__OPENGALLERY_ADMIN__ = ' . json_encode($payload, JSON_UNESCAPED_SLASHES) . ';',
-            ['priority' => 90]
+            'window.__OPENGALLERY_ADMIN__ = ' . json_encode($payload) . ';',
+            90
         );
-        $assets->addJs('plugin://opengallery/admin/tinymce/opengallery-boot.js', [
-            'loading' => 'defer',
-            'priority' => 91,
-        ]);
+        $assets->addJs('plugin://opengallery/admin/tinymce/opengallery-boot.js', 91);
     }
 
-    public function onTwigTemplatePaths(): void
+    public function onTwigTemplatePaths()
     {
         $this->grav['twig']->twig_paths[] = __DIR__ . '/templates';
     }
 
-    public function onPageContentRaw(Event $event): void
+    /**
+     * @param Event $event
+     */
+    public function onPageContentRaw(Event $event)
     {
         $this->currentPage = $event['page'];
     }
 
-    public function onPageContentProcessed(Event $event): void
+    /**
+     * @param Event $event
+     */
+    public function onPageContentProcessed(Event $event)
     {
         $this->currentPage = $event['page'];
     }
 
-    public function getCurrentPage(): ?PageInterface
+    /**
+     * @return \Grav\Common\Page\Interfaces\PageInterface|\Grav\Common\Page\Page|null
+     */
+    public function getCurrentPage()
     {
         return $this->currentPage;
     }
 
-    public function onShortcodeHandlers(): void
+    public function onShortcodeHandlers()
     {
         $this->grav['shortcode']->registerAllShortcodes(__DIR__ . '/shortcodes');
     }
 
     /**
      * NextGen Editor toolbar button + attribute UI.
+     *
+     * @param Event $event
+     * @return Event
      */
-    public function registerNextGenEditorPlugin(Event $event): Event
+    public function registerNextGenEditorPlugin(Event $event)
     {
         $plugins = $event['plugins'];
         $plugins['js'][] = 'plugin://opengallery/nextgen-editor/shortcodes/opengallery.js';
@@ -151,12 +173,19 @@ class OpengalleryPlugin extends Plugin
     }
 
     /**
-     * Editor Pro / Admin Next shortcode picker with configurable attributes.
+     * Editor Pro shortcode picker with configurable attributes.
+     *
+     * @param Event $event
      */
-    public function onEditorProShortcodeRegister(Event $event): void
+    public function onEditorProShortcodeRegister(Event $event)
     {
         $shortcodes = $event['shortcodes'];
-        $config = $this->config->get('plugins.opengallery');
+        $config = $this->config->get('plugins.opengallery', []);
+        if (!is_array($config)) {
+            $config = [];
+        }
+        $gallery = isset($config['gallery']) && is_array($config['gallery']) ? $config['gallery'] : [];
+        $lightbox = isset($config['lightbox']) && is_array($config['lightbox']) ? $config['lightbox'] : [];
 
         $icon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>';
 
@@ -176,31 +205,31 @@ class OpengalleryPlugin extends Plugin
                     'type' => 'select',
                     'title' => 'Layout',
                     'options' => ['justified', 'grid'],
-                    'default' => $config['gallery']['layout'] ?? 'justified',
+                    'default' => isset($gallery['layout']) ? $gallery['layout'] : 'justified',
                 ],
                 'source' => [
                     'type' => 'select',
                     'title' => 'Image source',
                     'options' => ['content', 'page', 'both'],
-                    'default' => $config['gallery']['source'] ?? 'content',
+                    'default' => isset($gallery['source']) ? $gallery['source'] : 'content',
                     'description' => 'content = Markdown images inside the shortcode; page = all page media; both = merge',
                 ],
                 'rowHeight' => [
                     'type' => 'number',
                     'title' => 'Row / thumb height',
-                    'default' => (int)($config['gallery']['rowHeight'] ?? 200),
+                    'default' => (int)(isset($gallery['rowHeight']) ? $gallery['rowHeight'] : 200),
                     'min' => 40,
                 ],
                 'margins' => [
                     'type' => 'number',
                     'title' => 'Gap (px)',
-                    'default' => (int)($config['gallery']['margins'] ?? 4),
+                    'default' => (int)(isset($gallery['margins']) ? $gallery['margins'] : 4),
                     'min' => 0,
                 ],
                 'columns' => [
                     'type' => 'number',
                     'title' => 'Grid columns',
-                    'default' => (int)($config['gallery']['columns'] ?? 0),
+                    'default' => (int)(isset($gallery['columns']) ? $gallery['columns'] : 0),
                     'min' => 0,
                     'description' => '0 = auto-fill (grid layout only)',
                 ],
@@ -208,13 +237,13 @@ class OpengalleryPlugin extends Plugin
                     'type' => 'select',
                     'title' => 'Last row',
                     'options' => ['justify', 'nojustify', 'hide', 'center', 'right'],
-                    'default' => $config['gallery']['lastRow'] ?? 'nojustify',
+                    'default' => isset($gallery['lastRow']) ? $gallery['lastRow'] : 'nojustify',
                 ],
                 'captions' => [
                     'type' => 'select',
                     'title' => 'Hover captions',
                     'options' => ['false', 'true'],
-                    'default' => !empty($config['gallery']['captions']) ? 'true' : 'false',
+                    'default' => !empty($gallery['captions']) ? 'true' : 'false',
                 ],
                 'include' => [
                     'type' => 'string',
@@ -238,7 +267,7 @@ class OpengalleryPlugin extends Plugin
                     'type' => 'select',
                     'title' => 'Sort',
                     'options' => ['name', 'date', 'random'],
-                    'default' => $config['gallery']['sort'] ?? 'name',
+                    'default' => isset($gallery['sort']) ? $gallery['sort'] : 'name',
                 ],
                 'lightbox' => [
                     'type' => 'select',
@@ -250,18 +279,18 @@ class OpengalleryPlugin extends Plugin
                     'type' => 'select',
                     'title' => 'Loop slides',
                     'options' => ['false', 'true'],
-                    'default' => !empty($config['lightbox']['loop']) ? 'true' : 'false',
+                    'default' => !empty($lightbox['loop']) ? 'true' : 'false',
                 ],
                 'download' => [
                     'type' => 'select',
                     'title' => 'Download button',
                     'options' => ['false', 'true'],
-                    'default' => !empty($config['lightbox']['download']) ? 'true' : 'false',
+                    'default' => !empty($lightbox['download']) ? 'true' : 'false',
                 ],
                 'radius' => [
                     'type' => 'number',
                     'title' => 'Corner radius (px)',
-                    'default' => (int)($config['gallery']['radius'] ?? 0),
+                    'default' => (int)(isset($gallery['radius']) ? $gallery['radius'] : 0),
                     'min' => 0,
                 ],
                 'class' => [

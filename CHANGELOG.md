@@ -1,3 +1,11 @@
+# v1.3.0
+## 07/31/2026
+
+1. [](#improved)
+    * Dual compatibility for **Grav 1.7** and **Grav 2.0** (`compatibility.grav: [1.7, 2.0]`, dependency `>=1.7.0`)
+    * PHP 7.3+/7.4-safe code paths (no `str_contains` / `str_starts_with` / nested `??` notices)
+    * Safer Grav 1.7 Asset Manager calls and ImageMedium thumbnail generation
+
 # v1.2.0
 ## 07/30/2026
 

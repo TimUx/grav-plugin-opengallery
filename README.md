@@ -1,8 +1,8 @@
 # OpenGallery Plugin
 
-Modern image galleries with fullscreen lightbox for **Grav CMS 2.0**.
+Modern image galleries with fullscreen lightbox for **Grav CMS 1.7 and 2.0**.
 
-A Grav-2.0-ready alternative to [Shortcode Gallery++](https://github.com/sal0max/grav-plugin-shortcode-gallery-plusplus):
+A maintained alternative to [Shortcode Gallery++](https://github.com/sal0max/grav-plugin-shortcode-gallery-plusplus):
 
 - Justified or CSS-grid thumbnails (vanilla JS, no jQuery)
 - **[PhotoSwipe 5](https://photoswipe.com/)** fullscreen overlay (swipe, keyboard, pinch-zoom)
@@ -10,18 +10,20 @@ A Grav-2.0-ready alternative to [Shortcode Gallery++](https://github.com/sal0max
 - Auto-gallery from page media, filters, sort, limit
 - **Admin editor buttons** for Editor Pro, NextGen Editor, and TinyMCE ([modern-editor](https://github.com/PeopleInside/modern-editor) / [tinymce-editor](https://github.com/newbthenewbd/grav-plugin-tinymce-editor))
 - Built on [Shortcode Core](https://learn.getgrav.org/20/content/creating-a-shortcode)
+- Declared Grav compatibility: `1.7` + `2.0` ([compatibility flag](https://learn.getgrav.org/20/plugins/plugin-compatibility))
 
 ## Requirements
 
-- Grav `>= 2.0`
+- Grav `>= 1.7.0` (tested on **1.7** and **2.0**)
+- PHP `>= 7.3.6` on Grav 1.7 · PHP `>= 8.3` on Grav 2.0
 - [Shortcode Core](https://github.com/getgrav/grav-plugin-shortcode-core)
 
 Optional for toolbar UI:
 
-- **Editor Pro** → shortcode picker with attribute form
+- **Editor Pro** (Grav 2.0) → shortcode picker with attribute form
 - **NextGen Editor** → dedicated Gallery button + settings panel
-- **modern-editor** (Admin Next / TinyMCE) → OpenGallery button in the TinyMCE toolbar
-- **tinymce-editor** (classic Admin) → same TinyMCE button via asset boot script
+- **modern-editor** (Admin Next / TinyMCE, Grav 2.0) → OpenGallery button in the TinyMCE toolbar
+- **tinymce-editor** (classic Admin, Grav 1.7) → same TinyMCE button via asset boot script
 
 ## Installation
 
