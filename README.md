@@ -2,8 +2,6 @@
 
 Modern image galleries with fullscreen lightbox for **Grav CMS 1.7 and 2.0**.
 
-A maintained alternative to [Shortcode Gallery++](https://github.com/sal0max/grav-plugin-shortcode-gallery-plusplus):
-
 - Justified or CSS-grid thumbnails (vanilla JS, no jQuery)
 - **[PhotoSwipe 5](https://photoswipe.com/)** fullscreen overlay (swipe, keyboard, pinch-zoom)
 - Multiple galleries per page
@@ -127,8 +125,7 @@ Defaults: Admin → Plugins → OpenGallery.
 ## Credits
 
 - [PhotoSwipe](https://photoswipe.com/) by Dmytro Semenov (MIT)
-- Inspired by [Shortcode Gallery++](https://github.com/sal0max/grav-plugin-shortcode-gallery-plusplus)
-- Grav 2.0 docs: [Plugins](https://learn.getgrav.org/20/plugins/plugin-basics), [Shortcodes](https://learn.getgrav.org/20/content/creating-a-shortcode), [Compatibility](https://learn.getgrav.org/20/plugins/plugin-compatibility)
+- Grav docs: [Plugins](https://learn.getgrav.org/20/plugins/plugin-basics), [Shortcodes](https://learn.getgrav.org/20/content/creating-a-shortcode), [Compatibility](https://learn.getgrav.org/20/plugins/plugin-compatibility)
 
 ## License
 
