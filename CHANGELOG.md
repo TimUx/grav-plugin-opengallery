@@ -1,3 +1,16 @@
+# v1.3.4
+## 01/02/2027
+
+1. [](#improved)
+    * Removed the Dependabot configuration, as the repository contains no manifests to monitor
+    * Plugin version in `blueprints.yaml` matches the release again (it was still 1.3.2 in v1.3.3)
+
+# v1.3.3
+## 10/23/2026
+
+1. [](#improved)
+    * Added a Dependabot configuration (repository maintenance only, no changes to the plugin code)
+
 # v1.3.2
 ## 07/31/2026
 
